@@ -1,0 +1,6 @@
+{
+  "name": "Hirex",
+  "description": "Premium platform for professional networking, events, and job opportunities with a high-fidelity glassmorphism interface.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

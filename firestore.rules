@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isCEO() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountRole == 'ceo';
+    }
+
+    // --- Users ---
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+    }
+
+    // --- Networking ---
+    match /people/{personId} {
+      allow read: if isSignedIn();
+      allow write: if isCEO();
+    }
+
+    match /feed/{newsId} {
+      allow read: if true;
+      allow write: if isCEO();
+    }
+
+    match /networking_posts/{postId} {
+      allow read: if true;
+      allow write: if isCEO();
+    }
+
+    // --- Opportunities & Events ---
+    match /opportunities/{oppId} {
+      allow read: if true;
+      allow write: if isCEO();
+    }
+
+    match /events/{evtId} {
+      allow read: if true;
+      allow write: if isCEO();
+    }
+
+    // --- Registrations & Applications ---
+    match /registrations/{regId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && 
+        request.resource.data.userId == request.auth.uid &&
+        isValidId(request.resource.data.itemId);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

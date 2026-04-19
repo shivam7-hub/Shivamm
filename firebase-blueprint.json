@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User professional profile and metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "avatar": { "type": "string" },
+        "connectionsCount": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "hasVerifiedHuman": { "type": "boolean" },
+        "profileComplete": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "email"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Jobs, internships, or freelance gigs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["job", "internship", "freelance"] },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "location": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "price": { "type": "string" },
+        "salary": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Hackathons, webinars, or workshops",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["hackathon", "workshop", "webinar"] },
+        "title": { "type": "string" },
+        "organizer": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "price": { "type": "string" }
+      }
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "User registration for an event or application for an opportunity",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "receipt": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "coverLetter": { "type": "string" }
+      }
+    },
+    "Professional": {
+      "title": "Professional",
+      "description": "Public profile of other professionals for networking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "avatar": { "type": "string" },
+        "mutual": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    },
+    "NewsItem": {
+      "title": "News Item",
+      "description": "Breaking news and market updates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "ticker": { "type": "string" },
+        "breaking": { "type": "boolean" },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "NetworkingPost": {
+      "title": "Networking Post",
+      "description": "Posts from companies or individuals in the network",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "kind": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store user profiles"
+    },
+    "/people/{personId}": {
+      "schema": "Professional",
+      "description": "Store professional profiles for networking"
+    },
+    "/feed/{newsId}": {
+      "schema": "NewsItem",
+      "description": "Store financial and tech news items"
+    },
+    "/networking_posts/{postId}": {
+      "schema": "NetworkingPost",
+      "description": "Store community and company posts"
+    },
+    "/opportunities/{oppId}": {
+      "schema": "Opportunity",
+      "description": "Store all opportunities"
+    },
+    "/events/{evtId}": {
+      "schema": "Event",
+      "description": "Store all events"
+    },
+    "/registrations/{regId}": {
+      "schema": "Registration",
+      "description": "Store user interactions (registrations and applications)"
+    }
+  }
+}
